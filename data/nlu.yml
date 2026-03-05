@@ -1,0 +1,48 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+
+- intent: ask_motivation
+  examples: |
+    - I need motivation
+    - motivate me
+    - give me a motivational quote
+    - I feel low
+    - inspire me
+
+- intent: ask_success
+  examples: |
+    - give me success quote
+    - something about success
+    - inspire me about success
+    - how to become successful
+
+- intent: ask_love
+  examples: |
+    - give me a love quote
+    - romantic quote
+    - something about love
+    - love quote
+
+- intent: ask_humor
+  examples: |
+    - tell me something funny
+    - funny quote
+    - make me laugh
+    - humor quote
+
+- intent: ask_life
+  examples: |
+    - give me a life quote
+    - something about life
+    - life advice quote
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
