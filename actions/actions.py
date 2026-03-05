@@ -13,10 +13,8 @@ class ActionGetQuote(Action):
             tracker: Tracker,
             domain: dict):
 
-        # get latest intent
         intent = tracker.latest_message.get("intent").get("name")
 
-        # map intents to categories
         intent_map = {
             "ask_motivation": "inspirational",
             "ask_success": "success",
@@ -27,16 +25,12 @@ class ActionGetQuote(Action):
 
         category = intent_map.get(intent, "inspirational")
 
-        # load dataset
         df = pd.read_csv("quotes_clean.csv")
 
-        # filter quotes by category
         quotes = df[df["category"] == category]["quote"].tolist()
 
-        # limit dataset for faster selection
         quotes = quotes[:300]
 
-        # keywords to improve accuracy
         keywords_map = {
             "inspirational": ["believe", "dream", "hope", "strength", "achieve", "goal"],
             "success": ["success", "hard work", "achieve", "goal", "win"],
@@ -45,20 +39,17 @@ class ActionGetQuote(Action):
             "life": ["life", "living", "experience", "journey"]
         }
 
-        # apply keyword filtering
         if category in keywords_map:
             keywords = keywords_map[category]
             filtered_quotes = [q for q in quotes if any(k in q.lower() for k in keywords)]
 
             if filtered_quotes:
                 quotes = filtered_quotes
-
-        # safety check
+                
         if not quotes:
             dispatcher.utter_message(text="Sorry, I couldn't find a quote right now.")
             return []
 
-        # pick random quote
         quote = random.choice(quotes)
 
         dispatcher.utter_message(text=quote)
