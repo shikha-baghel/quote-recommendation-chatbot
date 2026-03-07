@@ -49,7 +49,7 @@ The system also uses **custom actions and a dataset of quotes** to generate resp
 
 ## Dataset
 
-The chatbot uses a **Quotes dataset collected from Goodreads using web scraping techniques**.
+The chatbot uses a **Quotes dataset collected from Kaggle**.
 
 Dataset fields include:
 

@@ -13,8 +13,10 @@ class ActionGetQuote(Action):
             tracker: Tracker,
             domain: dict):
 
+        # get latest intent
         intent = tracker.latest_message.get("intent").get("name")
 
+        # map intents to categories
         intent_map = {
             "ask_motivation": "inspirational",
             "ask_success": "success",
@@ -25,10 +27,11 @@ class ActionGetQuote(Action):
 
         category = intent_map.get(intent, "inspirational")
 
+        # load dataset
         df = pd.read_csv("quotes_clean.csv")
 
+        # filter quotes by category
         quotes = df[df["category"] == category]["quote"].tolist()
-
         quotes = quotes[:300]
 
         keywords_map = {
@@ -45,7 +48,7 @@ class ActionGetQuote(Action):
 
             if filtered_quotes:
                 quotes = filtered_quotes
-                
+
         if not quotes:
             dispatcher.utter_message(text="Sorry, I couldn't find a quote right now.")
             return []

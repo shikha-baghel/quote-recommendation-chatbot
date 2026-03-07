@@ -1,79 +1,55 @@
-const chatbox = document.getElementById("chatbox");
-const input = document.getElementById("input");
+async function sendMessage() {
 
-async function sendMessage(text) {
+let input = document.getElementById("userInput")
+let message = input.value
 
-  // User message show
-  chatbox.innerHTML += `
-  <div class="message user">
-    <div class="bubble">${text}</div>
-  </div>
-  `;
+if(message === "") return
 
-  chatbox.scrollTop = chatbox.scrollHeight;
+let chatbox = document.getElementById("chatbox")
 
-  // typing animation
-  chatbox.innerHTML += `
-  <div class="message bot" id="typing">
-    <div class="avatar">🤖</div>
-    <div class="bubble typing">typing...</div>
-  </div>
-  `;
+chatbox.innerHTML += `
+<div class="message user">
+<div class="bubble">${message}</div>
+</div>
+`
 
-  chatbox.scrollTop = chatbox.scrollHeight;
+input.value = ""
 
-  try {
+chatbox.innerHTML += `
+<div class="message bot" id="typing">
+<div class="avatar">🤖</div>
+<div class="bubble typing">typing...</div>
+</div>
+`
 
-    let response = await fetch("https://quote-recommendation-chatbot-por0.onrender.com/webhooks/rest/webhook",{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json"
-      },
-      body:JSON.stringify({
-        sender:"user",
-        message:text
-      })
-    });
+chatbox.scrollTop = chatbox.scrollHeight
 
-    let data = await response.json();
+let response = await fetch("http://localhost:5005/webhooks/rest/webhook",{
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+sender: "user",
+message: message
+})
+})
 
-    document.getElementById("typing").remove();
+let data = await response.json()
 
-    let botReply = "Sorry, I didn't understand.";
+document.getElementById("typing").remove()
 
-    if(data.length > 0){
-      botReply = data[0].text;
-    }
+data.forEach(msg => {
 
-    chatbox.innerHTML += `
-    <div class="message bot">
-      <div class="avatar">🤖</div>
-      <div class="bubble">${botReply}</div>
-    </div>
-    `;
+chatbox.innerHTML += `
+<div class="message bot">
+<div class="avatar">🤖</div>
+<div class="bubble">${msg.text}</div>
+</div>
+`
 
-    chatbox.scrollTop = chatbox.scrollHeight;
+})
 
-  } catch(error){
+chatbox.scrollTop = chatbox.scrollHeight
 
-    document.getElementById("typing").remove();
-
-    chatbox.innerHTML += `
-    <div class="message bot">
-      <div class="avatar">⚠</div>
-      <div class="bubble">Server error. Please try again.</div>
-    </div>
-    `;
-  }
-}
-
-function send(){
-
-  let text = input.value.trim();
-
-  if(text === "") return;
-
-  sendMessage(text);
-
-  input.value = "";
 }

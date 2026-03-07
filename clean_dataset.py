@@ -40,5 +40,4 @@ clean_df = clean_df.head(5000)
 clean_df.to_csv("quotes_clean.csv", index=False)
 
 print("Dataset cleaned successfully!")
-
 print("Total quotes:", len(clean_df))
