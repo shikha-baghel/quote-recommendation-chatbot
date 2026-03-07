@@ -6,7 +6,7 @@ import os
 app = Flask(__name__)
 CORS(app)
 
-RASA_URL = "http://localhost:5005/webhooks/rest/webhook"
+RASA_URL = "https://quote-recommendation-chatbot-6c54.onrender.com/webhooks/rest/webhook"
 
 @app.route("/")
 def home():
