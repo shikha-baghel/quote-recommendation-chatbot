@@ -13,10 +13,15 @@ class ActionGetQuote(Action):
             tracker: Tracker,
             domain: dict):
 
+<<<<<<< HEAD
         # get latest intent
         intent = tracker.latest_message.get("intent").get("name")
 
         # map intents to categories
+=======
+        intent = tracker.latest_message.get("intent").get("name")
+
+>>>>>>> e3ee5323859b615da2fafa93306adb2b8c1c641c
         intent_map = {
             "ask_motivation": "inspirational",
             "ask_success": "success",
@@ -27,10 +32,15 @@ class ActionGetQuote(Action):
 
         category = intent_map.get(intent, "inspirational")
 
+<<<<<<< HEAD
         # load dataset
         df = pd.read_csv("quotes_clean.csv")
 
         # filter quotes by category
+=======
+        df = pd.read_csv("quotes_clean.csv")
+
+>>>>>>> e3ee5323859b615da2fafa93306adb2b8c1c641c
         quotes = df[df["category"] == category]["quote"].tolist()
 
         quotes = quotes[:300]
@@ -49,7 +59,11 @@ class ActionGetQuote(Action):
 
             if filtered_quotes:
                 quotes = filtered_quotes
+<<<<<<< HEAD
 
+=======
+                
+>>>>>>> e3ee5323859b615da2fafa93306adb2b8c1c641c
         if not quotes:
             dispatcher.utter_message(text="Sorry, I couldn't find a quote right now.")
             return []
@@ -58,4 +72,8 @@ class ActionGetQuote(Action):
 
         dispatcher.utter_message(text=quote)
 
+<<<<<<< HEAD
         return []
+=======
+        return []
+>>>>>>> e3ee5323859b615da2fafa93306adb2b8c1c641c
