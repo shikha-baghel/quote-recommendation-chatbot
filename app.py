@@ -1,11 +1,16 @@
 from flask import Flask, request, jsonify
 import requests
 from flask_cors import CORS
+import os
 
 app = Flask(__name__)
 CORS(app)
 
 RASA_URL = "http://localhost:5005/webhooks/rest/webhook"
+
+@app.route("/")
+def home():
+    return "Quote Chatbot Backend Running"
 
 @app.route("/chat", methods=["POST"])
 def chat():
@@ -25,4 +30,4 @@ def chat():
 
 
 if __name__ == "__main__":
-    app.run(port=5000)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
