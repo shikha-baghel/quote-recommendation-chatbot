@@ -135,6 +135,7 @@ The chatbot will return a relevant quote based on the detected intent.
 ## Future Enhancements
 
 * Web interface for chatbot interaction
+* Integration with messaging platforms
 * Sentiment analysis for better recommendations
 * Larger quote dataset
 * Personalized quote recommendations
