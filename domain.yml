@@ -1,0 +1,28 @@
+version: "3.1"
+
+intents:
+  - greet
+  - ask_motivation
+  - ask_success
+  - ask_love
+  - ask_humor
+  - ask_life
+  - goodbye
+
+responses:
+  utter_greet:
+    - text: "Hello! Tell me your mood and I’ll give you a quote 😊"
+
+  utter_motivation:
+    - text: "Believe in yourself. You are stronger than you think."
+    - text: "Push yourself because no one else will do it for you."
+
+  utter_success:
+    - text: "Success is not final, failure is not fatal."
+    - text: "Don’t watch the clock; do what it does. Keep going."
+
+  utter_goodbye:
+    - text: "Goodbye! Stay inspired ✨"
+
+actions:
+  - action_get_quote
