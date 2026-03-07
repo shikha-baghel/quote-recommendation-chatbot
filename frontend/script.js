@@ -34,8 +34,7 @@ chatbox.innerHTML+=`
 
 chatbox.scrollTop=chatbox.scrollHeight
 
-let response=await fetch("http://localhost:5005/webhooks/rest/webhook",{
-
+let response = await fetch("https://quote-recommendation-chatbot-por0.onrender.com/webhooks/rest/webhook",{
 method:"POST",
 
 headers:{
@@ -75,5 +74,6 @@ chatbox.innerHTML+=`
 })
 
 chatbox.scrollTop=chatbox.scrollHeight
+
 
 }
