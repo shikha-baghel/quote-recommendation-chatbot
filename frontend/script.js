@@ -1,79 +1,79 @@
-async function sendMessage(){
+const chatbox = document.getElementById("chatbox");
+const input = document.getElementById("input");
 
-let input=document.getElementById("userInput")
+async function sendMessage(text) {
 
-let message=input.value
+  // User message show
+  chatbox.innerHTML += `
+  <div class="message user">
+    <div class="bubble">${text}</div>
+  </div>
+  `;
 
-if(message==="") return
+  chatbox.scrollTop = chatbox.scrollHeight;
 
-let chatbox=document.getElementById("chatbox")
+  // typing animation
+  chatbox.innerHTML += `
+  <div class="message bot" id="typing">
+    <div class="avatar">🤖</div>
+    <div class="bubble typing">typing...</div>
+  </div>
+  `;
 
-chatbox.innerHTML+=`
+  chatbox.scrollTop = chatbox.scrollHeight;
 
-<div class="message user">
+  try {
 
-<div class="bubble">${message}</div>
+    let response = await fetch("https://quote-recommendation-chatbot-por0.onrender.com/webhooks/rest/webhook",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({
+        sender:"user",
+        message:text
+      })
+    });
 
-</div>
+    let data = await response.json();
 
-`
+    document.getElementById("typing").remove();
 
-input.value=""
+    let botReply = "Sorry, I didn't understand.";
 
-chatbox.innerHTML+=`
+    if(data.length > 0){
+      botReply = data[0].text;
+    }
 
-<div class="message bot" id="typing">
+    chatbox.innerHTML += `
+    <div class="message bot">
+      <div class="avatar">🤖</div>
+      <div class="bubble">${botReply}</div>
+    </div>
+    `;
 
-<div class="avatar">🤖</div>
+    chatbox.scrollTop = chatbox.scrollHeight;
 
-<div class="bubble typing">typing...</div>
+  } catch(error){
 
-</div>
+    document.getElementById("typing").remove();
 
-`
+    chatbox.innerHTML += `
+    <div class="message bot">
+      <div class="avatar">⚠</div>
+      <div class="bubble">Server error. Please try again.</div>
+    </div>
+    `;
+  }
+}
 
-chatbox.scrollTop=chatbox.scrollHeight
+function send(){
 
-let response = await fetch("https://quote-recommendation-chatbot-por0.onrender.com/webhooks/rest/webhook",{
-method:"POST",
+  let text = input.value.trim();
 
-headers:{
+  if(text === "") return;
 
-"Content-Type":"application/json"
+  sendMessage(text);
 
-},
-
-body:JSON.stringify({
-
-sender:"user",
-
-message:message
-
-})
-
-})
-
-let data=await response.json()
-
-document.getElementById("typing").remove()
-
-data.forEach(msg=>{
-
-chatbox.innerHTML+=`
-
-<div class="message bot">
-
-<div class="avatar">🤖</div>
-
-<div class="bubble">${msg.text}</div>
-
-</div>
-
-`
-
-})
-
-chatbox.scrollTop=chatbox.scrollHeight
-
-
+  input.value = "";
 }
