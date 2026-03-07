@@ -1,0 +1,38 @@
+version: "3.1"
+
+stories:
+
+- story: greet path
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- story: motivation path
+  steps:
+  - intent: ask_motivation
+  - action: action_get_quote
+
+- story: success path
+  steps:
+  - intent: ask_success
+  - action: action_get_quote
+
+- story: love path
+  steps:
+  - intent: ask_love
+  - action: action_get_quote
+
+- story: humor path
+  steps:
+  - intent: ask_humor
+  - action: action_get_quote
+
+- story: life path
+  steps:
+  - intent: ask_life
+  - action: action_get_quote
+
+- story: goodbye path
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
