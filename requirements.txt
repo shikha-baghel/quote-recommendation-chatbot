@@ -1,0 +1,6 @@
+rasa
+pandas
+numpy
+scikit-learn
+flask
+flask-cors
