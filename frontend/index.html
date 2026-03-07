@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>Quote AI Chatbot</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+🤖 Quote AI Chatbot
+
+</div>
+
+<div id="chatbox" class="chatbox"></div>
+
+<div class="input-area">
+
+<input 
+type="text" 
+id="userInput" 
+placeholder="Ask for motivation, love or success quote..."
+onkeypress="if(event.key==='Enter'){sendMessage()}">
+
+<button onclick="sendMessage()">Send</button>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
