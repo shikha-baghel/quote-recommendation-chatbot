@@ -8,3 +8,4 @@ models/
 env/
 ENV/
 .ipynb_checkpoints
+.rasa/
